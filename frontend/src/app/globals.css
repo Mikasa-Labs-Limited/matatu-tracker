@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body { background: #050D18; color: #EAF2FA; font-family: var(--font-body), system-ui, sans-serif; }
+
+:focus-visible { outline: 2px solid #1590FF; outline-offset: 2px; }
+
+.leaflet-container { height: 100%; width: 100%; background: #071522; font-family: inherit; }
+
+.vehicle-dot {
+  display: block; width: 20px; height: 20px; border-radius: 9999px;
+  background: #1590FF; border: 3px solid #050D18;
+  box-shadow: 0 0 0 0 rgba(21, 144, 255, 0.7);
+  animation: live-pulse 2s ease-out infinite;
+}
+@keyframes live-pulse {
+  70% { box-shadow: 0 0 0 14px rgba(21, 144, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(21, 144, 255, 0); }
+}
+.alert-pin {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px;
+  background: #E5484D; color: #fff; font-weight: 800; border: 2px solid #050D18;
+}
+@media (prefers-reduced-motion: reduce) { .vehicle-dot { animation: none; } }
